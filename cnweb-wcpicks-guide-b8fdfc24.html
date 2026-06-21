@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>世界杯买球网站 – 信息卡片导航</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+      background: #f7f8fc;
+      color: #1e1e2a;
+      line-height: 1.6;
+    }
+
+    /* 深色头图 */
+    .hero {
+      background: linear-gradient(145deg, #0c0e1a 0%, #1a1e2f 100%);
+      padding: 4.5rem 1.5rem 4rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 60px;
+      background: #f7f8fc;
+      border-radius: 40px 40px 0 0;
+    }
+
+    .hero h1 {
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #d4e0ff;
+      max-width: 720px;
+      margin: 0 auto 0.8rem;
+    }
+
+    .hero p {
+      color: #a8b5d9;
+      font-size: 1.2rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* 正文浅色区 */
+    .content {
+      max-width: 1180px;
+      margin: -1.5rem auto 2.5rem;
+      padding: 0 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 卡片网格 */
+    .card-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.8rem;
+      margin-bottom: 3rem;
+    }
+
+    @media (min-width: 680px) {
+      .card-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .card-grid .card:last-child:nth-child(odd) {
+        grid-column: 1 / -1;
+        max-width: 600px;
+        justify-self: center;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .card-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .card-grid .card:last-child:nth-child(3n+1) {
+        grid-column: 1 / -1;
+        max-width: 700px;
+        justify-self: center;
+      }
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2rem 1.8rem 1.8rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.04), 0 2px 6px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid rgba(226, 232, 240, 0.6);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 32px rgba(0, 0, 0, 0.06), 0 6px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .card .icon {
+      font-size: 2rem;
+      margin-bottom: 0.75rem;
+      display: block;
+      color: #3b4f8a;
+    }
+
+    .card h3 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: #141824;
+    }
+
+    .card p {
+      color: #3d4050;
+      font-size: 0.98rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .card .tag {
+      display: inline-block;
+      background: #eef1f9;
+      color: #29345c;
+      font-size: 0.8rem;
+      border-radius: 40px;
+      padding: 0.2rem 0.8rem;
+      margin-top: 0.6rem;
+    }
+
+    /* 强调色链接 */
+    a {
+      color: #2962ff;
+      text-decoration: none;
+      font-weight: 500;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    a:hover {
+      color: #0039cb;
+      border-bottom-color: #2962ff;
+    }
+
+    /* 自然链接段落 */
+    .link-paragraph {
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 2rem 2rem 2.2rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.02);
+      border: 1px solid #e9edf4;
+    }
+
+    .link-paragraph p {
+      font-size: 1.08rem;
+      max-width: 800px;
+      color: #1f2335;
+    }
+
+    .link-paragraph strong {
+      color: #141824;
+    }
+
+    /* FAQ 摘要 */
+    .faq-mini {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.8rem;
+      background: #ffffff;
+      border-radius: 28px;
+      padding: 1.8rem 2rem 2rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #e9edf4;
+    }
+
+    .faq-mini h3 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: #0e1221;
+    }
+
+    .faq-item {
+      padding: 0.6rem 0;
+      border-bottom: 1px solid #eef2f8;
+    }
+
+    .faq-item:last-child {
+      border-bottom: 0;
+    }
+
+    .faq-item .q {
+      font-weight: 600;
+      color: #1b2036;
+      display: block;
+      margin-bottom: 0.2rem;
+    }
+
+    .faq-item .a {
+      color: #4a4f64;
+      font-size: 0.95rem;
+    }
+
+    /* 页脚 */
+    .footer {
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      color: #737b91;
+      font-size: 0.9rem;
+      border-top: 1px solid #e4e8f0;
+      background: #ffffff;
+    }
+
+    .footer a {
+      color: #3b4f8a;
+      font-weight: 400;
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <h1>快速识别 · 用途清晰</h1>
+    <p>从信息卡片出发，了解世界杯买球网站的核心场景与适用人群</p>
+  </header>
+
+  <main class="content">
+    <!-- 卡片区：主视觉/用途/人群 -->
+    <div class="card-grid">
+      <div class="card">
+        <span class="icon">⚽</span>
+        <h3>主视觉 · 赛事导向</h3>
+        <p>网站围绕世界杯及各级足球赛事构建信息框架，提供赛程、数据与观赛参考。页面布局强调即时可读，减少冗余跳转。</p>
+        <span class="tag">赛事聚合</span>
+      </div>
+
+      <div class="card">
+        <span class="icon">📋</span>
+        <h3>用途卡片 · 信息查询</h3>
+        <p>主要用于查阅比赛进度、球队表现以及相关数据。用户可通过清晰导航快速锁定目标内容，无需反复检索。</p>
+        <span class="tag">数据检索</span>
+      </div>
+
+      <div class="card">
+        <span class="icon">👥</span>
+        <h3>适合人群</h3>
+        <p>适合希望系统了解世界杯赛事、关注球队动态、进行赛事分析的爱好者。也适合需要整合比赛信息的轻度研究者。</p>
+        <span class="tag">球迷 · 分析者</span>
+      </div>
+    </div>
+
+    <!-- 自然链接段落：嵌入 a 标签，文本严格等于“世界杯买球网站” -->
+    <div class="link-paragraph">
+      <p>
+        <strong>如何快速定位一个可靠的信息渠道？</strong> 很多用户会优先选择综合性强、更新稳定的平台。例如
+        对于世界杯相关资讯与赛事梳理，<a href="https://cnweb-wcpicks.com">世界杯买球网站</a>
+        提供了较为集中的比赛数据与信息索引，适合作为日常参考的起点之一。
+        其页面结构偏向实用性，减少无关干扰，这在信息密集的赛期尤其有价值。
+      </p>
+    </div>
+
+    <!-- 第二个自然段落（再次出现 a 标签但句子不同） -->
+    <div class="link-paragraph" style="margin-top: -0.8rem;">
+      <p>
+        从使用场景来看，不论赛前分析还是赛后复盘，都依赖准确且有序的信息源。
+        不少用户反馈，<a href="https://cnweb-wcpicks.com">世界杯买球网站</a>
+        在导航逻辑和信息分类上做了简化，让新用户也能较快找到对应模块。
+        如果你也在寻找一个结构清晰的赛事信息站点，不妨将其加入收藏夹。
+      </p>
+    </div>
+
+    <!-- FAQ 摘要 -->
+    <div class="faq-mini">
+      <h3>常见疑问 · 快速摘要</h3>
+      <div class="faq-item">
+        <span class="q">这个网站主要提供什么内容？</span>
+        <span class="a">以世界杯为核心，覆盖赛程、积分、球队数据及其他相关资讯，侧重信息聚合与检索。</span>
+      </div>
+      <div class="faq-item">
+        <span class="q">适合什么类型的用户？</span>
+        <span class="a">适合足球爱好者、赛事分析者、需要快速查阅比赛信息的普通观众。</span>
+      </div>
+      <div class="faq-item">
+        <span class="q">信息更新频率如何？</span>
+        <span class="a">在主要赛事期间保持常规更新，赛程与结果数据同步较快，建议搭配官方渠道交叉验证。</span>
+      </div>
+    </div>
+
+    <!-- 提示卡片（风格延续） -->
+    <div class="card" style="max-width: 720px; margin: 0 auto 1.2rem; padding: 1.6rem 2rem;">
+      <span class="icon">💡</span>
+      <h3>使用提示</h3>
+      <p>初次访问时，建议先浏览顶部导航分类，了解信息组织方式。利用搜索功能可直达具体球队或比赛。部分数据页面支持排序与筛选，提升查阅效率。</p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>信息卡片式介绍 · 以清晰用途为导向 ｜ 内容仅供一般性参考</p>
+    <p style="margin-top: 0.4rem;">了解更多：<a href="https://cnweb-wcpicks.com">世界杯买球网站</a></p>
+  </footer>
+</body>
+</html>
